@@ -14,31 +14,31 @@ const FAQ_ITEMS: FaqItem[] = [
     num: "01",
     question: "Apakah Klippy hanya tersedia untuk Android?",
     answer:
-      "Ya. Versi saat ini (v0.1.0) fokus untuk Android karena dibangun dengan Flutter, Google ML Kit Text Recognition, dan pdfbox-android. Versi iOS dan web belum tersedia.",
+      "Ya, untuk saat ini Klippy baru tersedia untuk HP Android. Versi iPhone (iOS) dan web belum tersedia.",
   },
   {
     num: "02",
     question: "Apakah aman membuka PDF mutasi bank yang ber-password?",
     answer:
-      "Aman. PDF dibuka secara offline langsung di HP menggunakan Apache PDFBox. Password hanya dipakai sesaat di RAM untuk membuka dokumen — tidak pernah disimpan ke database maupun dikirim ke server. File cache sementara langsung dihapus begitu teks selesai dibaca atau saat Anda membatalkan.",
+      "Aman. Semuanya diproses langsung di HP kamu tanpa koneksi internet. Password hanya dipakai sesaat untuk membuka file — tidak pernah disimpan atau dikirim ke mana pun, dan file sementara langsung dihapus otomatis setelah selesai dibaca.",
   },
   {
     num: "03",
-    question: "Mendukung bank dan e-wallet apa saja?",
+    question: "Bisa dipakai untuk bank dan e-wallet apa saja?",
     answer:
-      "Untuk scan screenshot (OCR), sudah dioptimalkan untuk BNI / wondr, Mandiri / Livin', GoPay, dan format generik. Untuk import PDF digital multi-halaman, saat ini dioptimalkan untuk Laporan Mutasi Rekening BNI / wondr (dengan verifikasi saldo berjalan & jam asli) plus fallback generik. PDF hasil scan gambar otomatis diarahkan ke fitur screenshot.",
+      "Untuk scan screenshot, Klippy bisa membaca berbagai tampilan mobile banking, e-wallet, maupun format umum lainnya. Untuk laporan mutasi PDF, saat ini sudah dioptimalkan untuk format laporan digital umum (termasuk PDF yang dikunci password).",
   },
   {
     num: "04",
-    question: "Bagaimana jika saya ganti HP?",
+    question: "Bagaimana kalau saya ganti HP?",
     answer:
-      "Seluruh database SQLite Anda dapat dibackup ke satu file JSON dari menu Pengaturan → Backup & pulihkan data. Di HP baru, cukup restore file JSON tersebut dengan mode replace maupun merge. Ada juga export CSV standar (RFC-4180) untuk bulan berjalan atau seluruh transaksi.",
+      "Tenang, kamu bisa menyimpan cadangan semua catatan ke satu file dari menu Pengaturan. Di HP baru, tinggal pilih file tersebut untuk mengembalikan semua data. Kamu juga bisa mengekspor catatan ke format tabel agar mudah dibuka di Excel atau Google Sheets.",
   },
   {
     num: "05",
-    question: "Apakah ada login, cloud sync, atau AI/LLM eksternal?",
+    question: "Apakah perlu daftar akun atau menghubungkan rekening bank?",
     answer:
-      "Tidak ada. Klippy sengaja tidak menyediakan login, sinkronisasi cloud otomatis, koneksi ke API/internet banking, ataupun server AI eksternal untuk membaca mutasi. Anda tidak perlu menyerahkan kredensial bank ke siapa pun.",
+      "Tidak perlu. Klippy sengaja tidak meminta login, tidak menyimpan data di internet, dan tidak pernah meminta akses ke akun mobile banking kamu — jadi kamu tetap memegang kendali penuh atas privasimu.",
   },
 ];
 

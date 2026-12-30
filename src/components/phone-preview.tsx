@@ -137,20 +137,20 @@ const HISTORY_TXS = [
 const TAB_NOTES: Record<PreviewTab, { badge: string; heading: string; copy: string; color: string }> = {
   beranda: {
     badge: "TAB 01 · BERANDA",
-    heading: "Tenang, rapi, dan saldo bisa disembunyikan.",
-    copy: "Semua angka Rupiah pakai integer bulat + tabular numerals agar sejajar vertikal. Coba ketuk ikon mata di dalam layar untuk menyembunyikan saldo.",
+    heading: "Saldo rapi, dan bisa disembunyikan.",
+    copy: "Lihat total uangmu dalam sekali lirik. Lagi di tempat umum? Ketuk ikon mata di dalam layar untuk menyembunyikan angkanya.",
     color: "var(--hl-blue-text)",
   },
   review: {
-    badge: "TAB 02 · REVIEW-BEFORE-SAVE",
+    badge: "TAB 02 · CEK DULU",
     heading: "Transaksi tidak pernah asal masuk.",
-    copy: "Saat import PDF mutasi BNI / wondr, Klippy mengecek saldo berjalan (cocok/selisih) dan menandai duplikat 1-to-1 di hari yang sama sebelum disimpan.",
+    copy: "Begitu PDF mutasi dibuka, kamu bisa mengecek nominal, kategori, dan saldo apakah sudah pas — baru klik simpan ke dompet pilihanmu.",
     color: "var(--hl-yellow-text)",
   },
   riwayat: {
     badge: "TAB 03 · RIWAYAT",
-    heading: "Cari & filter cepat tanpa koneksi internet.",
-    copy: "Filter berdasarkan tipe, bulan, dompet, atau kategori. Semua query langsung ke SQLite lokal di HP Anda.",
+    heading: "Cari pengeluaran lama tanpa ribet.",
+    copy: "Mau tahu minggu lalu habis berapa untuk makan atau belanja? Saring cepat berdasarkan bulan, dompet, atau jenis transaksi tanpa internet.",
     color: "var(--hl-mint-text)",
   },
 };
@@ -208,14 +208,17 @@ export function PhonePreview() {
 
             <div
               aria-hidden="true"
-              className="tab-active-layer pointer-events-none absolute inset-1 grid grid-cols-3"
+              className="tab-active-layer pointer-events-none absolute inset-1 z-20 grid grid-cols-3"
               style={{ clipPath: activeTabObj.clip }}
             >
               {TABS.map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-center justify-center rounded-lg text-xs font-bold border border-[var(--brutal-black)]"
-                  style={{ backgroundColor: t.badgeBg, color: t.badgeInk }}
+                  className="flex items-center justify-center rounded-lg text-xs font-bold border border-[var(--brutal-black)] text-white"
+                  style={{
+                    backgroundColor: t.badgeBg,
+                    textShadow: "0 1px 1px rgba(10, 9, 8, 0.35)",
+                  }}
                 >
                   {t.label}
                 </div>
@@ -405,7 +408,7 @@ export function PhonePreview() {
                               </p>
                               {row.status === "duplicate" && (
                                 <span className="shrink-0 rounded bg-[#2B2214] px-1.5 py-px text-[9px] font-semibold text-[#E0A44B]">
-                                  Duplikat 1-to-1
+                                  Sudah ada
                                 </span>
                               )}
                             </div>

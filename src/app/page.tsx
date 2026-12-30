@@ -35,22 +35,22 @@ const NAV_LINKS = [
 ];
 
 const HERO_STICKERS = [
-  { id: "ocr", label: "Scan Screenshot / OCR", rotate: "-6deg", Component: StickerOcrScan, main: false },
+  { id: "ocr", label: "Scan Bukti Transaksi", rotate: "-6deg", Component: StickerOcrScan, main: false },
   { id: "pdf", label: "Import PDF Ber-Password", rotate: "4deg", Component: StickerPdfLock, main: false },
   { id: "logo", label: "Klippy", rotate: "-2deg", Component: StickerKlippyLogo, main: true },
-  { id: "sqlite", label: "SQLite Lokal Offline", rotate: "5deg", Component: StickerSqliteShield, main: false },
-  { id: "rp", label: "Akuntansi Rupiah Bulat", rotate: "-4deg", Component: StickerRupiahCoin, main: false },
+  { id: "sqlite", label: "Aman & Privat di HP", rotate: "5deg", Component: StickerSqliteShield, main: false },
+  { id: "rp", label: "Hitungan Rupiah Pas", rotate: "-4deg", Component: StickerRupiahCoin, main: false },
 ];
 
 const STACKED_INPUTS = [
   {
     num: "01",
     id: "scan-screenshot",
-    eyebrow: "GOOGLE ML KIT OCR LOKAL",
+    eyebrow: "SCAN SCREENSHOT",
     title: "Scan Screenshot Mutasi",
     description:
-      "Ambil screenshot mutasi dari Galeri atau Kamera. Diproses lokal dengan ML Kit Text Recognition (Latin) — tanpa kirim foto ke server mana pun.",
-    chips: ["BNI / wondr", "Mandiri / Livin'", "GoPay", "Format Generik"],
+      "Punya tangkapan layar bukti bayar atau mutasi? Tinggal pilih dari galeri atau kamera, Klippy langsung membaca nominal dan tanggalnya tanpa mengirim foto ke mana pun.",
+    chips: ["Mobile Banking", "E-Wallet", "Format Generik"],
     bg: "var(--hl-blue)",
     ink: "var(--hl-blue-ink)",
     Sticker: StickerOcrScan,
@@ -59,11 +59,11 @@ const STACKED_INPUTS = [
   {
     num: "02",
     id: "import-pdf",
-    eyebrow: "APACHE PDFBOX · OFFLINE",
-    title: "Import PDF Mutasi Ber-Password",
+    eyebrow: "IMPORT PDF",
+    title: "Buka PDF Mutasi Ber-Password",
     description:
-      "Buka laporan mutasi digital multi-halaman langsung di dalam app, termasuk PDF terenkripsi password. Dilengkapi jam asli & verifikasi saldo berjalan per baris.",
-    chips: ["Multi-Halaman", "Password RAM-only", "BNI / wondr", "Fallback Generik"],
+      "Masukkan laporan mutasi PDF bulanan dari bank — termasuk yang dikunci password — untuk mencatat puluhan transaksi sekaligus dalam hitungan detik.",
+    chips: ["Banyak Halaman", "Aman Ber-Password", "Cek Saldo Otomatis"],
     bg: "var(--hl-yellow)",
     ink: "var(--hl-yellow-ink)",
     Sticker: StickerPdfLock,
@@ -72,11 +72,11 @@ const STACKED_INPUTS = [
   {
     num: "03",
     id: "input-manual",
-    eyebrow: "CEPAT & BERSIH",
-    title: "Input Manual & Transfer",
+    eyebrow: "INPUT MANUAL",
+    title: "Catat Cepat & Pindah Saldo",
     description:
-      "Catat Pengeluaran, Pemasukan, dan Transfer antar dompet dalam hitungan detik. Transfer internal otomatis tidak dihitung di laporan bulanan.",
-    chips: ["Pengeluaran", "Pemasukan", "Transfer Bersih"],
+      "Bayar pakai uang tunai atau pindah saldo antar rekening? Catat dalam beberapa detik tanpa bikin laporan pengeluaran bulananmu jadi berantakan.",
+    chips: ["Pengeluaran", "Pemasukan", "Pindah Saldo"],
     bg: "var(--hl-mint)",
     ink: "var(--hl-mint-ink)",
     Sticker: StickerManualSwap,
@@ -86,29 +86,29 @@ const STACKED_INPUTS = [
 
 const PRIVACY_STAMPS = [
   {
-    code: "LOCAL-DB",
+    code: "DI HP SAJA",
     icon: IconDatabase,
-    title: "Data di SQLite lokal",
+    title: "Tersimpan di HP sendiri",
     description:
-      "Semua transaksi & dompet tersimpan di sqflite langsung di HP Anda. Tidak ada server cloud atau sync otomatis.",
+      "Semua catatan keuanganmu hanya ada di perangkatmu. Tidak diunggah atau disimpan di server mana pun.",
     color: "var(--hl-mint)",
     ink: "var(--hl-mint-ink)",
   },
   {
-    code: "RAM-ONLY",
+    code: "AMAN",
     icon: IconLock,
     title: "Password PDF tidak disimpan",
     description:
-      "Password hanya dipakai sesaat di RAM untuk membuka dokumen. File cache sementara langsung dihapus setelah dibaca.",
+      "Password hanya dipakai sesaat untuk membuka dokumen. Begitu selesai dibaca, file sementara langsung dihapus otomatis.",
     color: "var(--hl-yellow)",
     ink: "var(--hl-yellow-ink)",
   },
   {
-    code: "ZERO-CLOUD",
+    code: "TANPA AKUN",
     icon: IconShieldCheck,
-    title: "Tanpa akun & koneksi bank",
+    title: "Tidak perlu login bank",
     description:
-      "Tidak ada login, tidak pakai LLM eksternal, dan tidak pernah meminta kredensial internet banking.",
+      "Tanpa daftar akun, tanpa koneksi internet, dan Klippy tidak pernah meminta kata sandi mobile banking-mu.",
     color: "var(--hl-blue)",
     ink: "var(--hl-blue-ink)",
   },
@@ -118,9 +118,9 @@ const HIGHLIGHTS = [
   {
     num: "01",
     icon: IconCopyCheck,
-    title: "Deteksi duplikat 1-to-1",
+    title: "Anti dobel catat",
     description:
-      "Screenshot dicek ±1 hari dengan nominal & arah serupa. PDF bulanan memakai matcher 1-to-1 di hari yang sama supaya jajan 2x di warteg yang sama tidak salah ditandai.",
+      "Jajan dua kali di tempat yang sama dalam sehari? Klippy membantu membedakan transaksi baru dan mana yang sudah pernah tercatat.",
     glint: "glint-yellow",
     accentBg: "var(--hl-yellow)",
     accentInk: "var(--hl-yellow-ink)",
@@ -128,9 +128,9 @@ const HIGHLIGHTS = [
   {
     num: "02",
     icon: IconTag,
-    title: "Auto-kategori keyword Indonesia",
+    title: "Kategori otomatis",
     description:
-      "8 pengeluaran & 5 pemasukan bawaan lengkap dengan keyword lokal (warteg, gofood, indomaret, tokopedia, pln, bpjs, gaji). Tambah baru inline lewat chip Kategori baru.",
+      "Makan, belanja, transport, sampai tagihan langsung terkelompok otomatis dari nama transaksinya — dan bebas kamu tambah sendiri.",
     glint: "glint-coral",
     accentBg: "var(--hl-coral)",
     accentInk: "var(--hl-coral-ink)",
@@ -138,9 +138,9 @@ const HIGHLIGHTS = [
   {
     num: "03",
     icon: IconScale,
-    title: "Verifikasi saldo berjalan",
+    title: "Saldo selalu cocok",
     description:
-      "Cocokkan saldo awal, pemasukan, pengeluaran, dan saldo akhir PDF secara otomatis — langsung ketahuan cocok atau ada selisih.",
+      "Saat memasukkan laporan mutasi bulanan, Klippy ikut mengecek apakah pemasukan, pengeluaran, dan saldo akhir sudah sesuai.",
     glint: "glint-mint",
     accentBg: "var(--hl-mint)",
     accentInk: "var(--hl-mint-ink)",
@@ -148,9 +148,9 @@ const HIGHLIGHTS = [
   {
     num: "04",
     icon: IconWallet,
-    title: "Multi-dompet & transfer bersih",
+    title: "Banyak dompet, tetap rapi",
     description:
-      "Unlimited dompet (Bank, E-Wallet, Tunai, Lainnya) dengan fitur arsip & pulihkan. Transfer antar dompet tidak mengotori arus kas bulanan.",
+      "Pisahkan uang di bank, e-wallet, dan tunai sesuka hati. Pindah saldo antar dompet tidak bikin pengeluaran bulanan terlihat membengkak.",
     glint: "glint-blue",
     accentBg: "var(--hl-blue)",
     accentInk: "var(--hl-blue-ink)",
@@ -158,9 +158,9 @@ const HIGHLIGHTS = [
   {
     num: "05",
     icon: IconRupiah,
-    title: "Akuntansi rupiah ketat",
+    title: "Hitungan rupiah pas",
     description:
-      "Semua nominal disimpan sebagai integer rupiah bulat (CHECK amount > 0 di SQLite) tanpa error floating-point, ditampilkan dengan tabular numerals.",
+      "Setiap nominal dicatat bulat apa adanya sehingga total saldo dan laporan bulanan selalu tepat, rapi, dan mudah dibaca.",
     glint: "glint-mint",
     accentBg: "var(--hl-mint)",
     accentInk: "var(--hl-mint-ink)",
@@ -168,9 +168,9 @@ const HIGHLIGHTS = [
   {
     num: "06",
     icon: IconArchive,
-    title: "Backup JSON & export CSV",
+    title: "Cadangkan & ekspor mudah",
     description:
-      "Backup/restore penuh seluruh database SQLite ke/dari file JSON (mode replace maupun merge), dan export CSV standar RFC-4180 kapan saja.",
+      "Mau ganti HP atau rapikan di Excel? Cadangkan seluruh catatan ke satu file atau ekspor daftar transaksi kapan pun kamu mau.",
     glint: "glint-yellow",
     accentBg: "var(--hl-yellow)",
     accentInk: "var(--hl-yellow-ink)",
@@ -262,12 +262,12 @@ export default function HomePage() {
           <HeroHeadline />
 
           <p className="hero-stagger hero-stagger-3 mx-auto mt-6 max-w-[54ch] text-center text-[15px] sm:text-[17px] leading-[1.65] text-[var(--ink-muted)]">
-            Klippy langsung membaca mutasi dari{" "}
+            Cukup pilih{" "}
             <span className="text-[var(--ink)] underline decoration-[var(--hl-blue)] decoration-2 underline-offset-4">
-              BNI / wondr, Mandiri / Livin&apos;, dan GoPay
+              foto mutasi atau file PDF dari bank
             </span>{" "}
-            di HP Anda. Tanpa server cloud, tanpa login, dan password PDF tidak
-            pernah disimpan.
+            — Klippy langsung merapikan catatan keuanganmu di HP. Tanpa akun,
+            tanpa internet, dan datamu tetap aman di tanganmu.
           </p>
 
           {/* Pill CTAs */}
@@ -403,7 +403,7 @@ export default function HomePage() {
                 </p>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--hl-mint-text)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--hl-mint)]" />
-                  100% LOCAL GUARANTEE
+                  DATA TETAP MILIKMU
                 </span>
               </div>
 
@@ -604,7 +604,7 @@ export default function HomePage() {
             <span>
               Klippy{" "}
               <span className="font-mono text-[12px] tabular">{SITE.version}</span>{" "}
-              · Flutter, SQLite, ML Kit, PDFBox
+              · Pencatat keuangan offline untuk Android
             </span>
           </div>
 
