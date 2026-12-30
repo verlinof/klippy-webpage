@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm obsidian Neo-Brutalist palette (inspired by fajrifarid.com dark craft) */
+  --bg: #141311;
+  --surface: #1d1b18;
+  --surface-2: #272420;
+  --ink: #f5f2eb;
+  --ink-muted: #9e978b;
+  --line: rgba(245, 242, 235, 0.14);
+  --line-strong: rgba(245, 242, 235, 0.28);
+  --brutal-black: #0a0908;
+
+  /* Klippy highlighter / pastel accents */
+  --hl-blue: #6ea8ff;
+  --hl-blue-ink: #0b1526;
+  --hl-blue-text: #9fc9ff;
+
+  --hl-mint: #6ee7b7;
+  --hl-mint-ink: #0c2018;
+  --hl-mint-text: #88e2b8;
+
+  --hl-yellow: #f5c842;
+  --hl-yellow-ink: #161411;
+  --hl-yellow-text: #f7d36b;
+
+  --hl-coral: #ff9573;
+  --hl-coral-ink: #1e120e;
+  --hl-coral-text: #ffad93;
+
+  /* Emil Kowalski motion curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--hl-yellow);
+    color: var(--hl-yellow-ink);
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Handwritten-style annotation font stack */
+.font-hand {
+  font-family: "Segoe Print", "Bradley Hand", "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+/* Dot-grid textures */
+.dot-grid {
+  background-image: radial-gradient(rgba(245, 242, 235, 0.11) 1.1px, transparent 1.1px);
+  background-size: 18px 18px;
+}
+
+.dot-grid-dark {
+  background-image: radial-gradient(rgba(16, 14, 12, 0.16) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+/* Organic marker highlighter pills embedded in headlines */
+.hl-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.02em 0.34em 0.08em;
+  margin: 0 0.04em;
+  border-radius: 0.42em 0.62em 0.48em 0.56em / 0.58em 0.44em 0.56em 0.48em;
+  border: 2px solid var(--brutal-black);
+  box-shadow: 0 3px 0 var(--brutal-black);
+  line-height: 1.08;
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+.hl-pill:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 1px 0 var(--brutal-black);
+}
+
+/* Tactile die-cut sticker tiles */
+.sticker {
+  border: 2px solid rgba(245, 242, 235, 0.9);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.48),
+    0 3px 0 var(--brutal-black);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+.sticker:active {
+  transform: scale(0.95) rotate(0deg) !important;
+}
+
+.sticker-svg {
+  filter: drop-shadow(3px 5px 0 rgba(10, 9, 8, 0.9)) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.4));
+  transition:
+    transform 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+
+.sticker-svg:active {
+  transform: scale(0.95) rotate(0deg) !important;
+}
+
+/* Neo-brutalist tactile button & press feedback */
+.btn-brutal {
+  border: 2px solid var(--brutal-black);
+  box-shadow: 3px 3px 0 var(--brutal-black);
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-brutal:active {
+  transform: translate(2px, 2px) scale(0.98);
+  box-shadow: 1px 1px 0 var(--brutal-black);
+}
+
+.btn-ghost {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+/* Brutalist card with offset shadow */
+.card-brutal {
+  border: 2px solid var(--brutal-black);
+  box-shadow:
+    5px 5px 0 var(--brutal-black),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.card-dark-brutal {
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    border-color 180ms ease;
+}
+
+/* Pressable utility */
+.pressable {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Hover effects gated to fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  .hl-pill-btn:hover {
+    transform: translateY(-2px) rotate(-1deg);
+    box-shadow: 0 5px 0 var(--brutal-black);
+  }
+
+  .sticker:hover {
+    transform: translateY(-4px) scale(1.06) rotate(0deg) !important;
+    box-shadow:
+      0 18px 32px rgba(0, 0, 0, 0.55),
+      0 5px 0 var(--brutal-black);
+  }
+
+  .sticker-svg:hover {
+    transform: translateY(-4px) scale(1.07) rotate(0deg) !important;
+    filter: drop-shadow(4px 8px 0 rgba(10, 9, 8, 0.95)) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.5));
+  }
+
+  .btn-brutal-light:hover {
+    background-color: #ffffff;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--brutal-black);
+  }
+
+  .btn-brutal-dark:hover {
+    background-color: var(--surface-2);
+    border-color: var(--line-strong);
+  }
+
+  .card-dark-brutal:hover {
+    transform: translate(-2px, -2px);
+    border-color: rgba(245, 242, 235, 0.42);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.65);
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+    background-color: rgba(245, 242, 235, 0.08);
+  }
+
+  .faq-trigger:hover {
+    color: var(--hl-yellow-text);
+  }
+
+  .icon-btn-hover:hover {
+    color: var(--ink);
+  }
+}
+
+/* Subtle top-right colored radial glints on dark bento cards */
+.glint-blue {
+  background-image: radial-gradient(circle at 100% 0%, rgba(110, 168, 255, 0.16), transparent 55%);
+}
+.glint-mint {
+  background-image: radial-gradient(circle at 100% 0%, rgba(110, 231, 183, 0.15), transparent 55%);
+}
+.glint-yellow {
+  background-image: radial-gradient(circle at 100% 0%, rgba(245, 200, 66, 0.16), transparent 55%);
+}
+.glint-coral {
+  background-image: radial-gradient(circle at 100% 0%, rgba(255, 149, 115, 0.16), transparent 55%);
+}
+
+/* Hero initial entrance (compositor-only, fast stagger) */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroScaleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroEnter 360ms var(--ease-out) forwards;
+}
+
+.hero-stagger-1 { animation-delay: 0ms; }
+.hero-stagger-2 { animation-delay: 50ms; }
+.hero-stagger-3 { animation-delay: 95ms; }
+.hero-stagger-4 { animation-delay: 140ms; }
+
+.hero-stage {
+  opacity: 0;
+  animation: heroScaleEnter 420ms var(--ease-out) 120ms forwards;
+}
+
+/* Scroll-triggered reveal (fires once) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 360ms var(--ease-out);
+}
+
+.reveal-item[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clipped active tab indicator (Emil Kowalski tab recipe) */
+.tab-active-layer {
+  transition: clip-path 250ms var(--ease-in-out);
+}
+
+/* FAQ accordion (measured height) */
+.accordion-panel {
+  overflow: hidden;
+  transition:
+    height 200ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    visibility 200ms var(--ease-out);
+}
+
+.accordion-chevron {
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Panel swap */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 200ms var(--ease-out) forwards;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--hl-yellow);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: drop movement, preserve opacity comprehension cues */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger,
+  .hero-stage,
+  .panel-enter {
+    animation-name: fadeOnly;
+    animation-duration: 220ms;
+    transform: none;
+  }
+
+  .reveal-item {
+    transform: none;
+    transition: opacity 220ms ease;
+  }
+
+  .pressable,
+  .btn-brutal,
+  .btn-ghost,
+  .hl-pill,
+  .sticker,
+  .sticker-svg,
+  .card-dark-brutal {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .pressable:active,
+  .btn-brutal:active,
+  .btn-ghost:active,
+  .hl-pill:active,
+  .sticker:active,
+  .sticker-svg:active {
+    transform: none !important;
+  }
+
+  .accordion-panel {
+    transition:
+      opacity 180ms ease,
+      visibility 180ms ease;
+  }
+
+  .accordion-chevron,
+  .tab-active-layer {
+    transition: none;
+  }
+}
