@@ -12,33 +12,27 @@ export interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     num: "01",
-    question: "Apakah Klippy hanya tersedia untuk Android?",
+    question: "Apakah Klippy hanya untuk Android?",
     answer:
-      "Ya, untuk saat ini Klippy baru tersedia untuk HP Android. Versi iPhone (iOS) dan web belum tersedia.",
+      "Ya, saat ini Klippy baru tersedia untuk HP Android. Versi iOS dan web belum tersedia.",
   },
   {
     num: "02",
     question: "Apakah aman membuka PDF mutasi bank yang ber-password?",
     answer:
-      "Aman. Semuanya diproses langsung di HP kamu tanpa koneksi internet. Password hanya dipakai sesaat untuk membuka file — tidak pernah disimpan atau dikirim ke mana pun, dan file sementara langsung dihapus otomatis setelah selesai dibaca.",
+      "Aman. Semuanya diproses langsung di HP tanpa internet. Password hanya dipakai sesaat untuk membuka file dan tidak pernah disimpan.",
   },
   {
     num: "03",
     question: "Bisa dipakai untuk bank dan e-wallet apa saja?",
     answer:
-      "Untuk scan screenshot, Klippy bisa membaca berbagai tampilan mobile banking, e-wallet, maupun format umum lainnya. Untuk laporan mutasi PDF, saat ini sudah dioptimalkan untuk format laporan digital umum (termasuk PDF yang dikunci password).",
+      "Scan screenshot mendukung berbagai tampilan mobile banking, e-wallet, dan format generik. PDF mutasi mendukung format laporan digital umum termasuk yang ber-password.",
   },
   {
     num: "04",
     question: "Bagaimana kalau saya ganti HP?",
     answer:
-      "Tenang, kamu bisa menyimpan cadangan semua catatan ke satu file dari menu Pengaturan. Di HP baru, tinggal pilih file tersebut untuk mengembalikan semua data. Kamu juga bisa mengekspor catatan ke format tabel agar mudah dibuka di Excel atau Google Sheets.",
-  },
-  {
-    num: "05",
-    question: "Apakah perlu daftar akun atau menghubungkan rekening bank?",
-    answer:
-      "Tidak perlu. Klippy sengaja tidak meminta login, tidak menyimpan data di internet, dan tidak pernah meminta akses ke akun mobile banking kamu — jadi kamu tetap memegang kendali penuh atas privasimu.",
+      "Kamu bisa menyimpan cadangan seluruh catatan ke satu file dari Pengaturan, lalu memulihkannya kembali di HP baru kapan saja.",
   },
 ];
 

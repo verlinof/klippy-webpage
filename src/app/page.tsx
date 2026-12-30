@@ -17,19 +17,14 @@ import {
   IconArchive,
   IconArrowUpRight,
   IconCopyCheck,
-  IconDatabase,
   IconDownload,
   IconGithub,
-  IconLock,
   IconScale,
-  IconShieldCheck,
   IconTag,
-  IconWallet,
 } from "@/components/icons";
 
 const NAV_LINKS = [
   { href: "#cara-input", label: "Cara Input" },
-  { href: "#privasi", label: "Privasi" },
   { href: "#fitur", label: "Fitur" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -49,7 +44,7 @@ const STACKED_INPUTS = [
     eyebrow: "SCAN SCREENSHOT",
     title: "Scan Screenshot Mutasi",
     description:
-      "Punya tangkapan layar bukti bayar atau mutasi? Tinggal pilih dari galeri atau kamera, Klippy langsung membaca nominal dan tanggalnya tanpa mengirim foto ke mana pun.",
+      "Pilih foto bukti bayar atau mutasi dari galeri — nominal dan tanggal langsung terbaca otomatis di HP.",
     chips: ["Mobile Banking", "E-Wallet", "Format Generik"],
     bg: "var(--hl-blue)",
     ink: "var(--hl-blue-ink)",
@@ -62,8 +57,8 @@ const STACKED_INPUTS = [
     eyebrow: "IMPORT PDF",
     title: "Buka PDF Mutasi Ber-Password",
     description:
-      "Masukkan laporan mutasi PDF bulanan dari bank — termasuk yang dikunci password — untuk mencatat puluhan transaksi sekaligus dalam hitungan detik.",
-    chips: ["Banyak Halaman", "Aman Ber-Password", "Cek Saldo Otomatis"],
+      "Catat puluhan transaksi sekaligus dari laporan PDF bank, termasuk yang dikunci password. Password tidak pernah disimpan.",
+    chips: ["Banyak Halaman", "Aman Ber-Password"],
     bg: "var(--hl-yellow)",
     ink: "var(--hl-yellow-ink)",
     Sticker: StickerPdfLock,
@@ -75,42 +70,12 @@ const STACKED_INPUTS = [
     eyebrow: "INPUT MANUAL",
     title: "Catat Cepat & Pindah Saldo",
     description:
-      "Bayar pakai uang tunai atau pindah saldo antar rekening? Catat dalam beberapa detik tanpa bikin laporan pengeluaran bulananmu jadi berantakan.",
+      "Catat pengeluaran tunai atau pindah saldo antar rekening tanpa mengganggu laporan bulanan.",
     chips: ["Pengeluaran", "Pemasukan", "Pindah Saldo"],
     bg: "var(--hl-mint)",
     ink: "var(--hl-mint-ink)",
     Sticker: StickerManualSwap,
     tilt: "-2.5deg",
-  },
-];
-
-const PRIVACY_STAMPS = [
-  {
-    code: "DI HP SAJA",
-    icon: IconDatabase,
-    title: "Tersimpan di HP sendiri",
-    description:
-      "Semua catatan keuanganmu hanya ada di perangkatmu. Tidak diunggah atau disimpan di server mana pun.",
-    color: "var(--hl-mint)",
-    ink: "var(--hl-mint-ink)",
-  },
-  {
-    code: "AMAN",
-    icon: IconLock,
-    title: "Password PDF tidak disimpan",
-    description:
-      "Password hanya dipakai sesaat untuk membuka dokumen. Begitu selesai dibaca, file sementara langsung dihapus otomatis.",
-    color: "var(--hl-yellow)",
-    ink: "var(--hl-yellow-ink)",
-  },
-  {
-    code: "TANPA AKUN",
-    icon: IconShieldCheck,
-    title: "Tidak perlu login bank",
-    description:
-      "Tanpa daftar akun, tanpa koneksi internet, dan Klippy tidak pernah meminta kata sandi mobile banking-mu.",
-    color: "var(--hl-blue)",
-    ink: "var(--hl-blue-ink)",
   },
 ];
 
@@ -120,7 +85,7 @@ const HIGHLIGHTS = [
     icon: IconCopyCheck,
     title: "Anti dobel catat",
     description:
-      "Jajan dua kali di tempat yang sama dalam sehari? Klippy membantu membedakan transaksi baru dan mana yang sudah pernah tercatat.",
+      "Tahu mana transaksi baru dan mana yang sudah pernah masuk, meski jajan dua kali di tempat yang sama.",
     glint: "glint-yellow",
     accentBg: "var(--hl-yellow)",
     accentInk: "var(--hl-yellow-ink)",
@@ -130,7 +95,7 @@ const HIGHLIGHTS = [
     icon: IconTag,
     title: "Kategori otomatis",
     description:
-      "Makan, belanja, transport, sampai tagihan langsung terkelompok otomatis dari nama transaksinya — dan bebas kamu tambah sendiri.",
+      "Makan, belanja, transport, sampai tagihan langsung dikelompokkan otomatis — dan bebas ditambah sendiri.",
     glint: "glint-coral",
     accentBg: "var(--hl-coral)",
     accentInk: "var(--hl-coral-ink)",
@@ -140,54 +105,22 @@ const HIGHLIGHTS = [
     icon: IconScale,
     title: "Saldo selalu cocok",
     description:
-      "Saat memasukkan laporan mutasi bulanan, Klippy ikut mengecek apakah pemasukan, pengeluaran, dan saldo akhir sudah sesuai.",
+      "Saat impor laporan bulanan, Klippy ikut mengecek apakah pemasukan, pengeluaran, dan saldo akhir sudah sesuai.",
     glint: "glint-mint",
     accentBg: "var(--hl-mint)",
     accentInk: "var(--hl-mint-ink)",
   },
   {
     num: "04",
-    icon: IconWallet,
-    title: "Banyak dompet, tetap rapi",
+    icon: IconArchive,
+    title: "Aman & mudah dicadangkan",
     description:
-      "Pisahkan uang di bank, e-wallet, dan tunai sesuka hati. Pindah saldo antar dompet tidak bikin pengeluaran bulanan terlihat membengkak.",
+      "Semua data hanya tersimpan di HP sendiri. Mau ganti HP atau buka di Excel? Cadangkan ke satu file kapan saja.",
     glint: "glint-blue",
     accentBg: "var(--hl-blue)",
     accentInk: "var(--hl-blue-ink)",
   },
-  {
-    num: "05",
-    icon: IconRupiah,
-    title: "Hitungan rupiah pas",
-    description:
-      "Setiap nominal dicatat bulat apa adanya sehingga total saldo dan laporan bulanan selalu tepat, rapi, dan mudah dibaca.",
-    glint: "glint-mint",
-    accentBg: "var(--hl-mint)",
-    accentInk: "var(--hl-mint-ink)",
-  },
-  {
-    num: "06",
-    icon: IconArchive,
-    title: "Cadangkan & ekspor mudah",
-    description:
-      "Mau ganti HP atau rapikan di Excel? Cadangkan seluruh catatan ke satu file atau ekspor daftar transaksi kapan pun kamu mau.",
-    glint: "glint-yellow",
-    accentBg: "var(--hl-yellow)",
-    accentInk: "var(--hl-yellow-ink)",
-  },
 ];
-
-function IconRupiah({ size = 18 }: { size?: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="inline-flex items-center justify-center font-bold tracking-tight tabular leading-none"
-      style={{ fontSize: Math.round(size * 0.72) }}
-    >
-      Rp
-    </span>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -390,57 +323,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. Offline-First & Privasi Stamp Strip */}
-        <section
-          id="privasi"
-          className="mx-auto max-w-5xl px-5 py-12 sm:px-6 sm:py-16 scroll-mt-16"
-        >
-          <Reveal>
-            <div className="dot-grid rounded-[24px] border-2 border-dashed border-[var(--line-strong)] bg-[var(--surface)]/75 p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-                <p className="font-hand text-[15px] text-[var(--hl-mint-text)]">
-                  kenapa aman?
-                </p>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--hl-mint-text)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--hl-mint)]" />
-                  DATA TETAP MILIKMU
-                </span>
-              </div>
-
-              <div className="grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-dashed md:divide-[var(--line-strong)]">
-                {PRIVACY_STAMPS.map((stamp) => {
-                  const Icon = stamp.icon;
-                  return (
-                    <div
-                      key={stamp.code}
-                      className="md:px-6 md:first:pl-0 md:last:pr-0"
-                    >
-                      <div className="flex items-center gap-2.5 mb-3">
-                        <span
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[var(--brutal-black)] shadow-[2px_2px_0_var(--brutal-black)]"
-                          style={{ backgroundColor: stamp.color, color: stamp.ink }}
-                        >
-                          <Icon size={17} strokeWidth={2.2} />
-                        </span>
-                        <span className="rounded-md bg-[var(--bg)] border border-[var(--line)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-muted)]">
-                          {stamp.code}
-                        </span>
-                      </div>
-                      <h3 className="text-[16px] font-bold text-[var(--ink)]">
-                        {stamp.title}
-                      </h3>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
-                        {stamp.description}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* 4. Highlight Fitur Bento Grid */}
+        {/* 3. Highlight Fitur (4 kartu ringkas) */}
         <section
           id="fitur"
           className="mx-auto max-w-5xl px-5 py-16 sm:px-6 sm:py-20 border-t border-[var(--line)] scroll-mt-16"
@@ -448,25 +331,25 @@ export default function HomePage() {
           <Reveal>
             <div className="max-w-2xl mb-10">
               <p className="font-hand text-[15px] text-[var(--hl-coral-text)] mb-1">
-                detail kecil yang terasa
+                kenapa enak dipakai
               </p>
               <h2 className="text-[30px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.12] text-[var(--ink)]">
-                Dirancang buat{" "}
+                Rapi tanpa{" "}
                 <span className="hl-pill bg-[var(--hl-mint)] text-[var(--hl-mint-ink)] rotate-1">
-                  mutasi Indonesia
-                </span>{" "}
-                yang sebenarnya.
+                  bikin pusing
+                </span>
+                .
               </h2>
             </div>
           </Reveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {HIGHLIGHTS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.title} delayMs={(idx % 3) * 45}>
+                <Reveal key={item.title} delayMs={(idx % 2) * 45}>
                   <div
-                    className={`card-dark-brutal ${item.glint} flex h-full flex-col rounded-2xl bg-[var(--surface)] p-5`}
+                    className={`card-dark-brutal ${item.glint} flex h-full flex-col rounded-2xl bg-[var(--surface)] p-6`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span
@@ -480,10 +363,10 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    <h3 className="text-[16px] font-bold tracking-tight text-[var(--ink)]">
+                    <h3 className="text-[17px] font-bold tracking-tight text-[var(--ink)]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--ink-muted)]">
                       {item.description}
                     </p>
                   </div>
