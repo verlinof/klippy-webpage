@@ -158,6 +158,8 @@ export default function HomePage() {
 
           <a
             href={SITE.apkUrl}
+            target="_blank"
+            rel="noreferrer"
             className="btn-brutal btn-brutal-light inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-1.5 text-[13px] font-bold text-[var(--brutal-black)]"
           >
             <IconDownload size={14} />
@@ -207,6 +209,8 @@ export default function HomePage() {
           <div className="hero-stagger hero-stagger-4 mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={SITE.apkUrl}
+              target="_blank"
+              rel="noreferrer"
               className="btn-brutal btn-brutal-light inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3 text-[14px] font-bold text-[var(--brutal-black)]"
             >
               <IconDownload size={16} />
@@ -457,6 +461,8 @@ export default function HomePage() {
                 <div className="mt-4 space-y-2.5">
                   <a
                     href={SITE.apkUrl}
+                    target="_blank"
+                    rel="noreferrer"
                     className="btn-brutal btn-brutal-light flex w-full items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-[14px] font-bold text-[var(--brutal-black)]"
                   >
                     <IconDownload size={16} />
