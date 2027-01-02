@@ -12,7 +12,7 @@ import { PhonePreview } from "@/components/phone-preview";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { CopyBadge } from "@/components/copy-badge";
 import { Reveal } from "@/components/reveal";
-import { SITE } from "@/lib/site";
+import { getLatestRelease, SITE } from "@/lib/site";
 import {
   IconArchive,
   IconArrowUpRight,
@@ -122,7 +122,9 @@ const HIGHLIGHTS = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const release = await getLatestRelease();
+
   return (
     <div id="top" className="min-h-dvh flex flex-col">
       {/* Minimal tactile navbar */}
@@ -137,7 +139,7 @@ export default function HomePage() {
               klippy<span className="text-[var(--hl-blue)]">.</span>
             </span>
             <span className="hidden sm:inline-flex items-center rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-muted)] tabular">
-              {SITE.version}
+              {release.version}
             </span>
           </a>
 
@@ -157,7 +159,7 @@ export default function HomePage() {
           </nav>
 
           <a
-            href={SITE.apkUrl}
+            href={release.apkUrl}
             target="_blank"
             rel="noreferrer"
             className="btn-brutal btn-brutal-light inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-1.5 text-[13px] font-bold text-[var(--brutal-black)]"
@@ -208,7 +210,7 @@ export default function HomePage() {
           {/* Pill CTAs */}
           <div className="hero-stagger hero-stagger-4 mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={SITE.apkUrl}
+              href={release.apkUrl}
               target="_blank"
               rel="noreferrer"
               className="btn-brutal btn-brutal-light inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3 text-[14px] font-bold text-[var(--brutal-black)]"
@@ -216,7 +218,7 @@ export default function HomePage() {
               <IconDownload size={16} />
               <span>Download APK</span>
               <span className="rounded-full bg-[var(--brutal-black)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)] tabular">
-                {SITE.version}
+                {release.version}
               </span>
             </a>
 
@@ -453,14 +455,14 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="text-[22px] font-bold tracking-tight text-[var(--ink)] mb-4">
-                  Klippy {SITE.version}
+                  Klippy {release.version}
                 </h3>
 
-                <CopyBadge value="klippy-v0.1.0-android.apk" />
+                <CopyBadge value={release.apkName} />
 
                 <div className="mt-4 space-y-2.5">
                   <a
-                    href={SITE.apkUrl}
+                    href={release.apkUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-brutal btn-brutal-light flex w-full items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-[14px] font-bold text-[var(--brutal-black)]"
@@ -492,7 +494,7 @@ export default function HomePage() {
             <KlippyLogo size={22} />
             <span>
               Klippy{" "}
-              <span className="font-mono text-[12px] tabular">{SITE.version}</span>{" "}
+              <span className="font-mono text-[12px] tabular">{release.version}</span>{" "}
               · Pencatat keuangan offline untuk Android
             </span>
           </div>
