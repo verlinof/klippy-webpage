@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Klippy — Offline Money Manager untuk Android",
+  title: "Klippy: Offline Money Manager untuk Android",
   description:
     "Catat mutasi bank dari screenshot maupun PDF laporan mutasi (termasuk ber-password) secara 100% offline di HP. Tanpa server cloud, tanpa akun.",
   openGraph: {
-    title: "Klippy — Catat mutasi bank tanpa server, tanpa ribet.",
+    title: "Klippy: Catat mutasi bank tanpa server, tanpa ribet.",
     description:
       "Offline money manager untuk Android. Scan screenshot dan import PDF mutasi bank ber-password 100% lokal dengan SQLite.",
     type: "website",
